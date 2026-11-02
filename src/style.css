@@ -1,0 +1,444 @@
+:root {
+  --bg: #f6f1e7;
+  --ink: #3a3226;
+  --muted: #8a7f6d;
+  --panel: #fbf8f2;
+  --chip: #f1eadd;
+  --chip-active: #e6d9c2;
+  --line: #e4d9c6;
+  --accent: #b5773a;
+  --accent-hover: #a2682f;
+  --focus: #b5773a;
+  --error: #b4462f;
+  --radius: 12px;
+  color-scheme: light;
+  transition: background-color 0.6s;
+}
+
+/* Winter switches the page to cool, snowy tones. */
+:root[data-season='dong'] {
+  --bg: #edf1f4;
+  --ink: #2f3a44;
+  --muted: #7a8794;
+  --panel: #f7f9fb;
+  --chip: #e3e9ee;
+  --chip-active: #d2dce4;
+  --line: #d7e0e7;
+  --accent: #5f86a3;
+  --accent-hover: #4e7390;
+  --focus: #5f86a3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  transition: background-color 0.6s;
+  color: var(--ink);
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* ---- top bar ---------------------------------------------------------- */
+
+.topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: max(16px, env(safe-area-inset-top)) 20px 0;
+  pointer-events: none;
+}
+
+.topbar > * {
+  pointer-events: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  stroke: none;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-text strong {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-text small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.top-actions {
+  position: relative;
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  transition: background 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--chip);
+}
+
+.info-panel {
+  position: absolute;
+  top: 46px;
+  right: 0;
+  width: min(300px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 10px 30px rgba(80, 60, 30, 0.12);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.info-panel p {
+  margin: 0 0 8px;
+}
+
+.info-panel p:last-child {
+  margin: 0;
+}
+
+.info-panel .muted {
+  color: var(--muted);
+}
+
+.info-panel a {
+  color: var(--accent);
+}
+
+/* ---- stage ------------------------------------------------------------ */
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 64px;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+#scene.is-dragging {
+  cursor: grabbing;
+}
+
+#scene:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -6px;
+  border-radius: 16px;
+}
+
+/* ---- controls ------------------------------------------------------------ */
+
+.controls {
+  width: min(484px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hint {
+  margin-bottom: 4px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12.5px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.hint:hover {
+  color: var(--ink);
+  border-color: var(--chip-active);
+}
+
+.url-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.url-row input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.url-row input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(181, 119, 58, 0.15);
+}
+
+.url-row input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.share-btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.share-btn:hover {
+  background: var(--accent-hover);
+}
+
+.share-btn:active {
+  transform: scale(0.96);
+}
+
+.input-error {
+  align-self: flex-start;
+  margin: -4px 0 0 4px;
+  color: var(--error);
+  font-size: 12.5px;
+}
+
+.season-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.seasons {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.season-btn {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--chip);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.season-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.season-btn:hover {
+  background: var(--chip-active);
+}
+
+.season-btn[aria-checked='true'] {
+  background: var(--chip-active);
+  font-weight: 600;
+}
+
+.sound-btn {
+  width: 44px;
+  height: 44px;
+  background: var(--chip);
+}
+
+.sound-btn[aria-pressed='true'] {
+  background: var(--chip-active);
+}
+
+.swatches {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  min-height: 30px;
+  visibility: hidden;
+}
+
+.swatches.is-visible {
+  visibility: visible;
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s;
+}
+
+.swatch:hover {
+  transform: scale(1.1);
+}
+
+.swatch[aria-checked='true'] {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
+}
+
+/* ---- toast -------------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  top: max(72px, calc(env(safe-area-inset-top) + 56px));
+  z-index: 5;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding-left: 16px;
+    padding-right: 10px;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+
+  .season-btn {
+    gap: 6px;
+    font-size: 13.5px;
+  }
+
+  .toast {
+    white-space: normal;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+}
+
+/* Four seasons share a narrow row: keep just the labels. */
+@media (max-width: 420px) {
+  .season-btn svg {
+    display: none;
+  }
+}
