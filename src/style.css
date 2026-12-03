@@ -185,14 +185,6 @@ svg {
   margin: 0;
 }
 
-.info-panel .muted {
-  color: var(--muted);
-}
-
-.info-panel a {
-  color: var(--accent);
-}
-
 /* ---- stage ------------------------------------------------------------ */
 
 .stage {
